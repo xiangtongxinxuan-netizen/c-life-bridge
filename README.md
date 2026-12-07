@@ -81,9 +81,14 @@ This repository contains application code only. It does not upgrade the Cloudfla
 ## Project status
 
 - [x] Initial read-only diagnostic MCP implementation
-- [ ] Dependency installation and type-check
-- [ ] Cloudflare deployment
-- [ ] Live endpoint verification
-- [ ] ChatGPT custom MCP connection test
-- [ ] Authentication design before any private-data integration
-- [ ] Android client verification
+- [x] Cloudflare dependency installation and deployment
+- [x] Live endpoint verification: all four diagnostic tools called successfully
+- [x] ChatGPT custom MCP connection
+- [x] Android ChatGPT client verification
+- [ ] MCP Inspector protocol, schema, and error-path audit
+- [ ] Tool annotations review
+- [ ] Authentication and authorization design before private-data integration
+- [ ] Android Sharesheet proof of concept
+- [ ] Xiaohongshu read-only content retrieval research and end-to-end test
+
+See [docs/RESEARCH-ROADMAP.md](docs/RESEARCH-ROADMAP.md) for the tutorial sequence, open-source project comparison, mobile-first options, and cost/security boundaries.
