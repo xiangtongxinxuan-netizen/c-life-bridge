@@ -1,0 +1,21 @@
+{
+  "name": "c-life-bridge",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A minimal, read-only test MCP server for the LIFE BRIDGE project.",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "type-check": "tsc --noEmit",
+    "cf-typegen": "wrangler types"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "2.3.1",
+    "agents": "^0.29.0",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "typescript": "6.0.3",
+    "wrangler": "^4.105.0"
+  }
+}
