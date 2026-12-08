@@ -90,6 +90,37 @@ function createServer() {
     }),
   );
 
+  // A synthetic, read-only resource used to verify MCP resource listing and reading.
+  // Contains no personal data and does not access external storage.
+  server.registerResource(
+    "demo-today",
+    "life://demo/today",
+    {
+      description: "A synthetic example of a daily life record. Contains no personal data.",
+      mimeType: "application/json",
+    },
+    async (uri) => ({
+      contents: [
+        {
+          uri: uri.href,
+          mimeType: "application/json",
+          text: JSON.stringify(
+            {
+              date: "2026-12-08",
+              activities: [
+                { time: "09:00", activity: "morning_walk" },
+                { time: "14:00", activity: "reading" },
+              ],
+              source: "synthetic_demo",
+            },
+            null,
+            2,
+          ),
+        },
+      ],
+    }),
+  );
+
   return server;
 }
 
