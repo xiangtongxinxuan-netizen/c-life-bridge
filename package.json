@@ -1,8 +1,8 @@
 {
   "name": "c-life-bridge",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
-  "description": "A minimal, read-only test MCP server for the LIFE BRIDGE project.",
+  "description": "Private, GitHub-OAuth-protected MCP bridge for the LIFE BRIDGE project.",
   "scripts": {
     "dev": "wrangler dev",
     "deploy": "wrangler deploy",
@@ -10,8 +10,11 @@
     "cf-typegen": "wrangler types"
   },
   "dependencies": {
+    "@cloudflare/workers-oauth-provider": "^1.2.4",
     "@modelcontextprotocol/server": "2.3.1",
     "agents": "^0.29.0",
+    "hono": "^4.12.27",
+    "octokit": "^5.0.5",
     "zod": "^4.4.3"
   },
   "devDependencies": {
