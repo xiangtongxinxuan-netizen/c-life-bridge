@@ -15,8 +15,10 @@ function createServer() {
   server.registerTool(
     "ping",
     {
+      title: "Ping server",
       description: "Check whether the C-Life-Bridge MCP server is reachable.",
       inputSchema: z.object({}),
+      annotations: { readOnlyHint: true, openWorldHint: false },
     },
     async () => ({
       content: [
@@ -37,8 +39,10 @@ function createServer() {
   server.registerTool(
     "get_server_time",
     {
+      title: "Get server time",
       description: "Return the current server time in UTC (ISO 8601).",
       inputSchema: z.object({}),
+      annotations: { readOnlyHint: true, openWorldHint: false },
     },
     async () => ({
       content: [
@@ -54,8 +58,10 @@ function createServer() {
   server.registerTool(
     "get_test_note",
     {
+      title: "Get test note",
       description: "Read a fixed, non-sensitive test note from C-Life-Bridge.",
       inputSchema: z.object({}),
+      annotations: { readOnlyHint: true, openWorldHint: false },
     },
     async () => ({
       content: [
@@ -72,8 +78,10 @@ function createServer() {
   server.registerTool(
     "get_test_nonce",
     {
+      title: "Generate test nonce",
       description: "Generate a fresh diagnostic nonce to verify a live MCP tool call. It is not an authentication token.",
       inputSchema: z.object({}),
+      annotations: { readOnlyHint: true, openWorldHint: false },
     },
     async () => ({
       content: [
