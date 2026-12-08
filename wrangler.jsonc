@@ -1,10 +1,27 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "c-life-bridge",
+  "name": "c-life-bridge-oauth-test",
   "main": "src/index.ts",
   "compatibility_date": "2026-07-02",
   "compatibility_flags": ["nodejs_compat"],
+  "vars": {
+    "MCP_RESOURCE": "https://c-life-bridge-oauth-test.xiangtongxinxuan.workers.dev/mcp",
+    "ALLOWED_GITHUB_LOGIN": "xiangtongxinxuan-netizen"
+  },
+  "kv_namespaces": [
+    {
+      "binding": "OAUTH_KV",
+      "id": "REPLACE_WITH_OAUTH_KV_NAMESPACE_ID"
+    }
+  ],
   "observability": {
     "enabled": true
+  },
+  "secrets": {
+    "required": [
+      "GITHUB_CLIENT_ID",
+      "GITHUB_CLIENT_SECRET",
+      "COOKIE_ENCRYPTION_KEY"
+    ]
   }
 }
