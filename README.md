@@ -66,17 +66,30 @@ In ChatGPT, open Plugins and choose **Add custom MCP server**.
 
 Then create the plugin and test the four tools in a new conversation.
 
+## OAuth test branch
+
+Branch: `c-life-03-github-oauth`
+
+This branch adds a separate test Worker named `c-life-bridge-oauth-test`. It does not overwrite the existing public diagnostic Worker.
+
+- GitHub OAuth 2.1 is used for sign-in.
+- Only the GitHub login `xiangtongxinxuan-netizen` is allowlisted.
+- GitHub's upstream access token is used only to identify the account during the callback; it is not retained in the MCP authorization props.
+- MCP tools are exposed only after the allowlisted identity is verified.
+- OAuth state is stored in a dedicated Cloudflare KV namespace.
+- Client ID, Client Secret, and cookie encryption key must be stored as Wrangler secrets, never committed to Git.
+
+See [docs/OAUTH-SETUP.md](docs/OAUTH-SETUP.md) for the short deployment sequence.
+
 ## Security boundary
 
-**This initial server is intentionally unauthenticated and must be treated as public.**
+The existing `c-life-bridge-resources-test` endpoint is still the original unauthenticated diagnostic server. Keep it limited to non-sensitive test tools. Do not add personal notes, chat history, credentials, account cookies, private files, or tools that send messages, make purchases, or modify data to that endpoint.
 
-Anyone who obtains its URL may be able to call its diagnostic tools. Do not add personal notes, chat history, credentials, account cookies, private files, or tools that send messages, make purchases, or modify data until authentication and authorization have been implemented and tested.
-
-The value returned by `get_test_nonce` is only a diagnostic nonce. It is not a password, API key, session token, or proof of user identity.
+The OAuth branch is not deployed until the KV namespace and three required secrets are configured. Do not paste secret values into chat or commit them to the repository.
 
 ## Cost boundary
 
-This repository contains application code only. It does not upgrade the Cloudflare plan, add a payment method, purchase a domain, or create paid resources. Review Cloudflare's current plan limits before deployment and monitor usage in the dashboard.
+This branch uses Cloudflare Workers and KV plus GitHub OAuth. It does not require OpenAI API credits or an external OAuth SaaS subscription. Cloudflare usage is still subject to the account's current plan limits and any applicable overage charges; check the dashboard before enabling paid resources.
 
 ## Project status
 
@@ -85,9 +98,12 @@ This repository contains application code only. It does not upgrade the Cloudfla
 - [x] Live endpoint verification: all four diagnostic tools called successfully
 - [x] ChatGPT custom MCP connection
 - [x] Android ChatGPT client verification
-- [ ] MCP Inspector protocol, schema, and error-path audit
-- [ ] Tool annotations review
-- [ ] Authentication and authorization design before private-data integration
+- [x] OAuth implementation prepared on an isolated branch
+- [ ] Create the OAuth KV namespace and configure its ID
+- [ ] Create GitHub OAuth App and configure Wrangler secrets
+- [ ] Deploy and test OAuth-protected MCP endpoint
+- [ ] Verify authorized and unauthorized GitHub accounts
+- [ ] Confirm ChatGPT custom MCP OAuth compatibility for the current account
 - [ ] Android Sharesheet proof of concept
 - [ ] Xiaohongshu read-only content retrieval research and end-to-end test
 
