@@ -43,7 +43,7 @@ app.get("/authorize", async (c) => {
 app.post("/authorize", async (c) => {
   try {
     const formData = await c.req.raw.formData();
-    validateCSRFToken(formData, c.req.raw);
+    const { clearCookie: csrfClearCookie } = validateCSRFToken(formData, c.req.raw);
 
     const encodedState = formData.get("state");
     if (typeof encodedState !== "string" || !encodedState) {
@@ -71,6 +71,7 @@ app.post("/authorize", async (c) => {
     const headers = new Headers();
     headers.append("Set-Cookie", approvedCookie);
     headers.append("Set-Cookie", sessionCookie);
+    headers.append("Set-Cookie", csrfClearCookie);
     return redirectToGitHub(c.req.raw, stateToken, headers, c.env.GITHUB_CLIENT_ID);
   } catch (error) {
     if (error instanceof OAuthError) return error.toResponse();
